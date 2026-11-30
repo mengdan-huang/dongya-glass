@@ -1,4 +1,4 @@
-var CACHE_NAME = 'dongya-glass-v62';
+var CACHE_NAME = 'dongya-glass-v63';
 var ASSETS = [
   './',
   './index.html',
