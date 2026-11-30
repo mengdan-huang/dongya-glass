@@ -954,7 +954,7 @@ function addItemRow(gid){
   var row = document.createElement('div');
   row.className = 'item-row';
   row.innerHTML =
-    '<div class="ir-product"><label>货品名称</label><input type="text" class="form-input ir-pname" list="productList" placeholder="货品" autocomplete="off"></div>' +
+    '<div class="ir-product"><label>货品名称</label><input type="text" class="form-input ir-pname" list="productList" placeholder="货品" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>' +
     '<datalist id="productList"></datalist>' +
     '<div class="ir-type"><label>售出方式</label><div class="custom-select" onclick="event.stopPropagation();toggleCustomSelect(this)"><div class="cs-trigger"><span>安装</span><span class="cs-arrow">▼</span></div><div class="cs-options"><div class="cs-opt selected" data-value="安装" onclick="event.stopPropagation();selectOption(this)">安装</div><div class="cs-opt" data-value="拿货" onclick="event.stopPropagation();selectOption(this)">拿货</div><div class="cs-opt" data-value="包木架" onclick="event.stopPropagation();selectOption(this)">包木架</div></div><input type="hidden" class="ir-stype" value="安装"></div></div>' +
     '<div class="ir-brand"><label>品牌型号</label><input type="text" class="form-input ir-pbrand" list="brandList" placeholder="选填"></div>' +
@@ -1674,7 +1674,7 @@ function addEditItemRow(gid, item){
   var a = item ? (item.amount === null || item.amount === undefined ? '' : item.amount) : '';
   var paid = item ? item.isPaid : false;
   row.innerHTML =
-    '<div class="ir-product"><label>货品名称</label><input type="text" class="form-input ir-pname" list="productList" placeholder="货品" autocomplete="off" value="' + esc(p) + '"></div>' +
+    '<div class="ir-product"><label>货品名称</label><input type="text" class="form-input ir-pname" list="productList" placeholder="货品" autocomplete="off" autocapitalize="characters" spellcheck="false" value="' + esc(p) + '"></div>' +
     '<div class="ir-type"><label>售出方式</label><div class="custom-select" onclick="event.stopPropagation();toggleCustomSelect(this)"><div class="cs-trigger"><span>' + st + '</span><span class="cs-arrow">▼</span></div><div class="cs-options"><div class="cs-opt' + (st==='安装'?' selected':'') + '" data-value="安装" onclick="event.stopPropagation();selectOption(this)">安装</div><div class="cs-opt' + (st==='拿货'?' selected':'') + '" data-value="拿货" onclick="event.stopPropagation();selectOption(this)">拿货</div><div class="cs-opt' + (st==='包木架'?' selected':'') + '" data-value="包木架" onclick="event.stopPropagation();selectOption(this)">包木架</div></div><input type="hidden" class="ir-stype" value="' + st + '"></div></div>' +
     '<div class="ir-brand"><label>品牌型号</label><input type="text" class="form-input ir-pbrand" list="brandList" placeholder="选填" value="' + esc(b) + '"></div>' +
     '<div class="ir-qty"><label>数量</label><input type="number" class="form-input ir-pqty" placeholder="1" step="0.1" min="0" inputmode="decimal" value="' + q + '"></div>' +
@@ -1789,7 +1789,7 @@ function openItemEdit(recordId, itemId){
       '</div>' +
       '<div style="font-size:13px;font-weight:600;color:var(--text-2);margin:10px 0 4px">本笔货品</div>' +
       '<div class="item-row">' +
-        '<div class="ir-product"><label>货品名称</label><input type="text" class="form-input ie-pname" list="productList" placeholder="货品" autocomplete="off" value="' + esc(item.product) + '"></div>' +
+        '<div class="ir-product"><label>货品名称</label><input type="text" class="form-input ie-pname" list="productList" placeholder="货品" autocomplete="off" autocapitalize="characters" spellcheck="false" value="' + esc(item.product) + '"></div>' +
         '<div class="ir-type"><label>售出方式</label><div class="custom-select" onclick="event.stopPropagation();toggleCustomSelect(this)"><div class="cs-trigger"><span>' + st + '</span><span class="cs-arrow">▼</span></div><div class="cs-options"><div class="cs-opt' + (st==='安装'?' selected':'') + '" data-value="安装" onclick="event.stopPropagation();selectOption(this)">安装</div><div class="cs-opt' + (st==='拿货'?' selected':'') + '" data-value="拿货" onclick="event.stopPropagation();selectOption(this)">拿货</div><div class="cs-opt' + (st==='包木架'?' selected':'') + '" data-value="包木架" onclick="event.stopPropagation();selectOption(this)">包木架</div></div><input type="hidden" class="ie-stype" value="' + st + '"></div></div>' +
         '<div class="ir-brand"><label>品牌型号</label><input type="text" class="form-input ie-pbrand" list="brandList" placeholder="选填" value="' + esc(item.brand||'') + '"></div>' +
         '<div class="ir-qty"><label>数量</label><input type="number" class="form-input ie-pqty" placeholder="1" step="0.1" min="0" inputmode="decimal" value="' + q + '"></div>' +
