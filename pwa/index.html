@@ -548,7 +548,7 @@ function renderItems(){
       <div class="item-sum">金额<b>¥${fmt((parseFloat(it.qty)||0)*(parseFloat(it.price)||0))}</b></div>`;
     el.querySelectorAll('input').forEach(inp => {
       inp.addEventListener('input', () => {
-        if(inp.dataset.k === 'plate'){
+        if(inp.dataset.k === 'plate' || inp.dataset.k === 'product'){
           const up = inp.value.toUpperCase();
           if(up !== inp.value){
             const pos = inp.selectionStart;
