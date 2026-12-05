@@ -538,7 +538,7 @@ function renderItems(){
         <button class="del-btn" title="删除">✕</button>
       </div>
       <div class="cell cell-prod"><span>产品名称</span>
-        <input class="prod" data-k="product" value="${esc(it.product)}" placeholder="如 前挡风玻璃"></div>
+        <input class="prod" data-k="product" autocapitalize="characters" autocomplete="off" spellcheck="false" value="${esc(it.product)}" placeholder="如 前挡风玻璃"></div>
       <div class="item-grid">
         <div class="cell"><span>品牌型号</span><input data-k="brand" value="${esc(it.brand)}" placeholder="选填"></div>
         <div class="cell"><span>单位</span><input data-k="unit" value="${esc(it.unit)}"></div>
@@ -548,7 +548,8 @@ function renderItems(){
       <div class="item-sum">金额<b>¥${fmt((parseFloat(it.qty)||0)*(parseFloat(it.price)||0))}</b></div>`;
     el.querySelectorAll('input').forEach(inp => {
       inp.addEventListener('input', () => {
-        if(inp.dataset.k === 'plate' || inp.dataset.k === 'product'){
+        /* 备注/车牌始终强制大写；产品名称靠 autocapitalize 让键盘默认大写，用户可按 Shift 输入小写 */
+        if(inp.dataset.k === 'plate'){
           const up = inp.value.toUpperCase();
           if(up !== inp.value){
             const pos = inp.selectionStart;
@@ -871,6 +872,17 @@ function draw(){
     needPlate = Math.max(needPlate, ctx.measureText(String(r.plate || '')).width);
     needProd  = Math.max(needProd,  ctx.measureText(String(r.product || '')).width);
   });
+  /* 销售价格/销售金额：按内容实测宽度定下限，绝不截断（含合计行的大写金额） */
+  font(14, 700);
+  let needPrice = 0, needAmount = 0;
+  rows.forEach(r => {
+    needPrice  = Math.max(needPrice,  ctx.measureText(String(r.price || '')).width);
+    needAmount = Math.max(needAmount, ctx.measureText(String(r.amount || '')).width);
+  });
+  font(16, 700);
+  const needTotal = ctx.measureText('¥' + fmt(totalOf())).width + 22;
+  const priceW = Math.max(BASE_W[6], Math.ceil(needPrice)  + 20);
+  const amtW   = Math.max(BASE_W[7], Math.ceil(needAmount) + 20, Math.ceil(needTotal) + 2);
   /* 备注列下限按 10px 字号的内容宽度算：内容短就让得更多，putFit 会自动缩字号保完整 */
   font(10, 500);
   let minPlate = 0;
@@ -878,12 +890,15 @@ function draw(){
     minPlate = Math.max(minPlate, ctx.measureText(String(r.plate || '')).width);
   });
   MIN_W[1] = Math.min(BASE_W[1], Math.max(40, Math.ceil(minPlate) + 12));
+  MIN_W[6] = priceW; MIN_W[7] = amtW;   /* 价格/金额列为受保护列，不参与收缩 */
   const wantPlate = Math.max(BASE_W[1], Math.ceil(needPlate) + 18);
   const wantProd  = Math.max(BASE_W[2], Math.ceil(needProd) + 18);
-  let extra = (wantPlate - BASE_W[1]) + (wantProd - BASE_W[2]);
+  let extra = (wantPlate - BASE_W[1]) + (wantProd - BASE_W[2])
+            + (priceW - BASE_W[6]) + (amtW - BASE_W[7]);
   const ws = BASE_W.slice();
-  /* 从可收缩列扣：品牌型号(可遮挡)→备注(保内容完整)→销售金额→销售价格→序号→单位→数量 */
-  const donors = [3, 1, 7, 6, 0, 4, 5];
+  ws[6] = priceW; ws[7] = amtW;   /* 先占够价格/金额所需宽度 */
+  /* 可让步列：品牌型号(可遮挡)→备注(保内容)→序号→单位→数量；价格/金额不参与 */
+  const donors = [3, 1, 0, 4, 5];
   donors.forEach(d => {
     const take = Math.min(ws[d] - MIN_W[d], Math.max(extra, 0));
     ws[d] -= take; extra -= take;
